@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>د. محمد سلامة — نموذج تصميم لموقع عيادة نساء وتوليد (غير حقيقي)</title>
+<meta name="description" content="نموذج تصميم لموقع عيادة نساء وتوليد — غير حقيقي وغير تابع لأي عيادة. كل البيانات أمثلة.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1727">
+<meta property="og:title" content="د. محمد سلامة — أخصائي نساء وتوليد">
+<meta property="og:description" content="نموذج تصميم لموقع عيادة — مش موقع عيادة حقيقي.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1727; --ink-2:#16283D; --muted:#5B6C7E; --muted-2:#8494A3;
+  --line:#E8E3DA; --line-2:#F1EDE6; --bg:#FBF8F3; --card:#FFFFFF;
+  --brand:#0E7C86; --brand-deep:#0A5A62; --gold:#B78B3C; --gold-soft:#F6EEDC;
+  --soft:#EAF4F4; --ok:#12805C;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --sh-1:0 1px 2px rgba(11,23,39,.04), 0 14px 34px -22px rgba(11,23,39,.22);
+  --sh-2:0 2px 6px rgba(11,23,39,.05), 0 30px 60px -28px rgba(11,23,39,.30);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --fb:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --fd:"Tajawal","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barh,37px) + 74px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-family:var(--fd);font-weight:800;line-height:1.22;letter-spacing:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:rgba(14,124,134,.15)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:22px;position:relative;z-index:1}
+
+/* ===== شريط النسخة التجريبية ===== */
+.demo-bar{
+  position:fixed;inset-inline:0;top:0;z-index:120;background:#1E1206;color:#FFE9C2;
+  font-size:.82rem;letter-spacing:.2px;text-align:center;padding:8px 14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,233,194,.18);
+}
+.demo-bar b{color:#FFD08A;font-weight:700}
+.demo-bar .dot{width:7px;height:7px;border-radius:50%;background:#FFD08A;box-shadow:0 0 0 4px rgba(255,208,138,.18)}
+
+/* ===== الهيدر ===== */
+.nav{position:fixed;inset-inline:0;top:var(--barh,37px);z-index:110;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.nav__in{display:flex;align-items:center;gap:18px;height:74px}
+.nav.is-stuck{background:rgba(251,248,243,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line),0 12px 30px -26px rgba(11,23,39,.5)}
+.brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.brand__mark{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--brand),var(--brand-deep));color:#fff;
+  font-family:var(--fd);font-weight:800;font-size:1.05rem;letter-spacing:.5px;
+  box-shadow:0 10px 22px -14px rgba(14,124,134,.9);
+}
+.brand__txt{display:flex;flex-direction:column;line-height:1.25}
+.brand__txt strong{font-family:var(--fd);font-size:1.06rem;font-weight:800}
+.brand__txt em{font-style:normal;font-size:.74rem;color:var(--muted);letter-spacing:.2px}
+.nav__links{display:flex;gap:4px}
+.nav__links a{padding:9px 14px;border-radius:999px;font-size:.94rem;color:var(--ink-2);transition:background .2s,color .2s}
+.nav__links a:hover{background:var(--soft);color:var(--brand-deep)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+  padding:14px 24px;font-family:var(--fb);font-weight:600;font-size:.96rem;line-height:1;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,border-color .25s,color .25s;
+}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn--primary{background:var(--brand);color:#fff;box-shadow:0 14px 26px -16px rgba(14,124,134,.95)}
+.btn--primary:hover{transform:translateY(-2px);background:var(--brand-deep);box-shadow:0 20px 36px -18px rgba(14,124,134,.95)}
+.btn--dark{background:var(--ink);color:#fff;box-shadow:0 12px 26px -16px rgba(11,23,39,.8)}
+.btn--dark:hover{transform:translateY(-2px);background:#132840}
+.btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--sh-1)}
+.btn--ghost:hover{transform:translateY(-2px);border-color:#D8D1C5}
+.btn--sm{padding:11px 18px;font-size:.9rem}
+.btn--block{width:100%}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mobile{display:none;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 40px -30px rgba(11,23,39,.6)}
+.mobile.is-open{display:block}
+.mobile a{display:block;padding:14px 24px;border-bottom:1px solid var(--line-2);font-size:.98rem}
+.mobile a:last-child{border:0;color:var(--brand);font-weight:600}
+
+/* ===== الهيرو ===== */
+.hero{padding:calc(var(--barh,37px) + 112px) 0 64px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset-inline:-10%;top:-260px;height:720px;pointer-events:none;
+  background:
+    radial-gradient(closest-side,rgba(14,124,134,.16),transparent) 80% 34%/560px 560px no-repeat,
+    radial-gradient(closest-side,rgba(183,139,60,.14),transparent) 18% 52%/520px 520px no-repeat;
+}
+.hero__grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;font-size:.82rem;color:var(--brand-deep);font-weight:600;
+  box-shadow:var(--sh-1);
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.5rem);margin:20px 0 0}
+.hero h1 span{display:block;font-size:.44em;font-weight:500;color:var(--muted);margin-top:14px;font-family:var(--fb);line-height:1.7}
+.hero p.lead{margin-top:20px;font-size:1.05rem;color:var(--muted);max-width:46ch}
+.hero__cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero__chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.85rem;color:var(--ink-2)}
+.chip svg{width:16px;height:16px;fill:none;stroke:var(--brand);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* بطاقة الهيرو */
+.hero__card{position:relative;margin-bottom:30px}
+.hero__art{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(160deg,#0F4C55,#0B1727 72%);
+  box-shadow:var(--sh-2);aspect-ratio:4/4.4;display:flex;flex-direction:column;justify-content:space-between;padding:26px;
+}
+.hero__art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 12%,rgba(183,139,60,.32),transparent 55%)}
+.hero__art svg.art{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero__art .tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#F4EADA;border-radius:999px;padding:7px 14px;font-size:.78rem;backdrop-filter:blur(6px);width:max-content}
+.hero__art .cap{position:relative;z-index:2;color:#F6F1E7}
+.hero__art .cap strong{display:block;font-family:var(--fd);font-size:1.32rem;font-weight:800}
+.hero__art .cap span{font-size:.86rem;color:rgba(246,241,231,.72)}
+.float{
+  position:absolute;inset-inline-end:-18px;bottom:-26px;background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:14px 18px;box-shadow:var(--sh-2);display:flex;align-items:center;gap:12px;
+}
+.float__ico{width:40px;height:40px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold)}
+.float__ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.float b{display:block;font-size:.9rem;font-family:var(--fd)}
+.float span{font-size:.78rem;color:var(--muted)}
+
+/* ===== شرائط وأقسام ===== */
+section{position:relative}
+.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.6)}
+.strip__in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip__item{padding:26px 18px;display:flex;align-items:center;gap:13px;border-inline-start:1px solid var(--line)}
+.strip__item:first-child{border:0}
+.strip__item{padding:20px 12px}
+.strip__item svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.strip__item b{display:block;font-family:var(--fd);font-size:1rem;font-weight:700}
+.strip__item span{font-size:.82rem;color:var(--muted)}
+.sec{padding:82px 0}
+.sec--tight{padding:64px 0}
+.sec__head{max-width:640px;margin-bottom:44px}
+.tag-demo{display:inline-block;vertical-align:middle;background:var(--gold-soft);color:#7A5A20;border:1px solid #E7D5AE;border-radius:999px;padding:3px 10px;font-family:var(--fb);font-size:.68rem;font-weight:600;letter-spacing:0;margin-inline-start:8px;line-height:1.6}
+.sec__kicker{font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.6px;margin-bottom:12px;display:block}
+.sec__head h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.sec__head p{margin-top:14px;color:var(--muted)}
+
+/* ===== عن الدكتور ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.about__text p{color:var(--muted);margin-bottom:16px}
+.about__text p strong{color:var(--ink);font-weight:600}
+.facts{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:26px;box-shadow:var(--sh-1)}
+.facts h3{font-size:1.05rem;margin-bottom:16px}
+.facts li{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--line-2);font-size:.93rem;color:var(--ink-2)}
+.facts li:last-child{border:0;padding-bottom:0}
+.facts li svg{width:18px;height:18px;flex:none;margin-top:5px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{display:flex;gap:10px;background:var(--gold-soft);border:1px solid #EBDCBC;border-radius:var(--r-sm);padding:13px 16px;font-size:.84rem;color:#6B4F1C;margin-top:22px;line-height:1.7}
+.note svg{width:17px;height:17px;flex:none;margin-top:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== الخدمات ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:26px 24px;
+  box-shadow:var(--sh-1);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#DCD5C8}
+.card__ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--brand-deep);margin-bottom:18px}
+.card__ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{font-size:.92rem;color:var(--muted)}
+
+/* ===== المواعيد ===== */
+.hours{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:stretch}
+.hours__card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;box-shadow:var(--sh-1)}
+.hours__card h3{font-size:1.15rem;margin-bottom:6px}
+.hours__card > p{font-size:.88rem;color:var(--muted);margin-bottom:18px}
+.hrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:.94rem}
+.hrow:last-of-type{border:0}
+.hrow span{color:var(--ink-2)}
+.hrow b{font-family:var(--fd);font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.hrow--off b{color:var(--muted-2);font-weight:500}
+.hours__side{background:linear-gradient(165deg,#0F4C55,#0B1727);border-radius:var(--r-lg);padding:34px;color:#F3EEE4;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--sh-2);position:relative;overflow:hidden}
+.hours__side::after{content:"";position:absolute;inset:auto -40px -80px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(183,139,60,.34),transparent 70%)}
+.hours__side h3{font-size:1.3rem;margin-bottom:10px}
+.hours__side p{font-size:.9rem;color:rgba(243,238,228,.74);line-height:1.8}
+.hlist{display:grid;gap:11px;margin-top:22px;position:relative;z-index:2}
+.hlist div{display:flex;gap:10px;font-size:.89rem;color:rgba(243,238,228,.78);line-height:1.7}
+.hlist svg{width:16px;height:16px;flex:none;margin-top:6px;fill:none;stroke:#E9C97F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hours__side .btn{margin-top:24px;width:max-content;position:relative;z-index:2}
+.hours__side small{display:block;margin-top:12px;font-size:.76rem;color:rgba(243,238,228,.5)}
+
+/* ===== الحجز ===== */
+.book{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;display:grid;grid-template-columns:.85fr 1.15fr}
+.book__aside{background:linear-gradient(170deg,#F6EEDC,#EFE6D4);padding:34px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+.book__aside .note{margin-top:auto}
+.book__aside h2{font-size:1.5rem;margin-bottom:12px}
+.book__aside p{font-size:.9rem;color:#6B5836;line-height:1.8}
+.book__aside ul{margin-top:22px;display:grid;gap:12px}
+.book__aside li{display:flex;gap:10px;font-size:.88rem;color:#5C4A2B}
+.book__aside li svg{width:17px;height:17px;flex:none;margin-top:5px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.form{padding:34px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field--full{grid-column:1/-1}
+.field label{font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea{
+  font-family:var(--fb);font-size:.95rem;color:var(--ink);background:#FCFBF8;
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field textarea{resize:vertical;min-height:92px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(14,124,134,.12)}
+.field .hint{font-size:.76rem;color:var(--muted-2)}
+.form__foot{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.form__foot .hint{font-size:.78rem;color:var(--muted)}
+.formmsg{margin-top:16px;border-radius:12px;padding:13px 16px;font-size:.88rem;display:none;gap:9px;align-items:flex-start;line-height:1.7}
+.formmsg.is-on{display:flex}
+.formmsg--ok{background:#E9F6F0;border:1px solid #B9E2D0;color:#0C5C40}
+.formmsg--err{background:#FDECEC;border:1px solid #F3C9C9;color:#8A2B2B}
+
+/* ===== الموقع والخريطة ===== */
+.loc{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.loc__info h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:14px}
+.loc__info p{color:var(--muted);font-size:.95rem}
+.loc__list{margin-top:22px;display:grid;gap:14px}
+.loc__list li{display:flex;gap:12px;font-size:.92rem;color:var(--ink-2)}
+.loc__list svg{width:19px;height:19px;flex:none;margin-top:5px;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-1);background:#EFEDE6;position:relative;aspect-ratio:16/11}
+.map svg{width:100%;height:100%}
+.map__pin{position:absolute;inset-inline-start:50%;top:46%;transform:translate(50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.map__pin i{width:16px;height:16px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 8px rgba(14,124,134,.18),0 0 0 18px rgba(14,124,134,.08)}
+.map__pin b{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.76rem;font-family:var(--fd);box-shadow:var(--sh-1);white-space:nowrap}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(160deg,#0F4C55,#0B1727 70%);border-radius:var(--r-lg);padding:52px;color:#F3EEE4;display:flex;align-items:center;justify-content:space-between;gap:34px;box-shadow:var(--sh-2);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(183,139,60,.3),transparent 70%)}
+.cta h2{font-size:clamp(1.5rem,2.8vw,2.1rem);position:relative;z-index:2}
+.cta p{margin-top:10px;color:rgba(243,238,228,.72);font-size:.94rem;position:relative;z-index:2}
+.cta__btns{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.cta .btn--ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff}
+.cta .btn--ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+
+/* ===== الفوتر ===== */
+.foot{border-top:1px solid var(--line);margin-top:82px;padding:44px 0 34px;background:rgba(255,255,255,.55)}
+.foot__in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot__brand{display:flex;gap:12px;align-items:center}
+.foot__brand b{font-family:var(--fd);font-size:1rem;display:block}
+.foot__brand span{font-size:.8rem;color:var(--muted)}
+.foot__meta{font-size:.82rem;color:var(--muted);max-width:340px;line-height:1.8}
+.foot__bottom{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--muted-2)}
+.foot__bottom a{color:var(--brand-deep);font-weight:600}
+
+/* ===== واتساب عائم ===== */
+.wa-float{position:fixed;inset-inline-start:20px;bottom:20px;z-index:100;display:inline-flex;align-items:center;gap:10px;background:#1FA855;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;font-size:.9rem;box-shadow:0 16px 30px -14px rgba(31,168,85,.8);transition:transform .3s var(--ease)}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:20px;height:20px;fill:currentColor}
+
+/* ===== ظهور تدريجي ===== */
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* ===== موبايل ===== */
+@media(max-width:1000px){
+  .hero__grid{grid-template-columns:1fr;gap:40px}
+  .hero__art{aspect-ratio:16/11}
+  .about,.hours,.loc,.book{grid-template-columns:1fr}
+  .book__aside{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .cards{grid-template-columns:1fr 1fr}
+  .strip__in{grid-template-columns:1fr 1fr}
+  .strip__item:nth-child(3){border-inline-start:0}
+  .strip__item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cta{flex-direction:column;align-items:flex-start;padding:40px 30px}
+  .float{inset-inline-start:14px}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .demo-bar{font-size:.72rem;padding:7px 10px;gap:6px;line-height:1.6;text-align:center}
+  .hide-sm{display:none}
+  .hero__card{margin-bottom:0}
+  .hero__art{aspect-ratio:auto;min-height:360px;padding:22px}
+  .strip__item b{font-size:.9rem}
+  .strip__item span{font-size:.76rem}
+  .nav__links,.nav__cta{display:none}
+  .burger{display:flex}
+  .nav__in{height:66px}
+  .hero{padding:120px 0 44px}
+  .sec{padding:60px 0}
+  .cards{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .form,.book__aside,.hours__card{padding:24px}
+  .foot{margin-top:60px}
+  .wa-float{inset-inline-start:14px;bottom:14px;padding:12px 16px;font-size:.85rem}
+  .float{position:static;margin-top:14px;inset-inline-start:auto;bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note">
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>نموذج تصميم — مش موقع عيادة حقيقي.</b> <span class="hide-sm">كل الأرقام والعناوين والمواعيد والخدمات أمثلة للعرض.</span></span>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="د. محمد سلامة — الرئيسية">
+      <span class="brand__mark">م.س</span>
+      <span class="brand__txt">
+        <strong>د. محمد سلامة</strong>
+        <em>أخصائي أمراض النساء والتوليد</em>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a href="#about">عن الدكتور</a>
+      <a href="#services">الخدمات</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#location">العيادة</a>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#book">احجز موعد</a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile" id="mobileMenu">
+    <a href="#about">عن الدكتور</a>
+    <a href="#services">الخدمات</a>
+    <a href="#hours">المواعيد</a>
+    <a href="#location">العيادة</a>
+    <a href="#book">احجز موعد</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== الهيرو ===== -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> عيادة نساء وتوليد — القاهرة</span>
+        <h1>
+          رعاية هادئة ومتابعة قريبة في كل مرحلة
+          <span>د. محمد سلامة — أخصائي أمراض النساء والتوليد. متابعة الحمل، السونار، الولادة، وتنظيم الأسرة، في عيادة منظمة ومواعيد محترمة لوقتك.</span>
+        </h1>
+        <p class="lead">احجز موعدك في دقيقة، وتابع كل تفاصيل زيارتك من موبايلك: المواعيد، الخدمات، وطريقة الوصول للعيادة.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#book">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 3v3M16 3v3M3 9.5h18M8.5 14h3"/></svg>
+            احجز موعد
+          </a>
+          <button class="btn btn--ghost" type="button" data-demo="whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.8 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.2 2.1.3.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.2.3.4 0 .5-.2 1.4-.7 1.8-.5.4-1.2.6-2 .5-1.5-.2-3.2-1.2-4.5-2.5-1.1-1.1-1.9-2.5-2-3.6-.1-.8.2-1.5.6-1.9Z"/></svg>
+            واتساب العيادة
+          </button>
+        </div>
+        <div class="hero__chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> متابعة حمل</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg> سونار</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 19V9m4 10V5m4 14v-7m4 7V8"/></svg> متابعة دورية</span>
+        </div>
+      </div>
+
+      <div class="hero__card">
+        <div class="hero__art">
+          <svg class="art" viewBox="0 0 400 440" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1B6E77" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#0B1727" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="300" cy="90" r="150" fill="url(#g1)"/>
+            <circle cx="90" cy="330" r="120" fill="#0B1727" opacity=".35"/>
+            <g fill="none" stroke="#F3EEE4" stroke-opacity=".22" stroke-width="1.2">
+              <circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="86"/><circle cx="200" cy="200" r="150"/>
+            </g>
+            <g fill="none" stroke="#E9C97F" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M200 268c-26-22-46-38-46-62a24 24 0 0 1 46-9 24 24 0 0 1 46 9c0 24-20 40-46 62Z"/>
+              <path d="M120 214h34l12-22 16 44 12-22h34" stroke-opacity=".45"/>
+            </g>
+          </svg>
+          <span class="tag">نموذج تصميم · عيادة نساء وتوليد</span>
+          <div class="cap">
+            <strong>د. محمد سلامة</strong>
+            <span>أخصائي أمراض النساء والتوليد</span>
+          </div>
+        </div>
+        <div class="float">
+          <span class="float__ico">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10Z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
+          </span>
+          <div>
+            <b>العيادة — القاهرة</b>
+            <span>عنوان مثال — مش عنوان حقيقي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== شريط سريع ===== -->
+  <section class="strip">
+    <div class="wrap strip__in">
+      <div class="strip__item">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <div><b>حجز أونلاين</b><span>نموذج بسيط في دقيقة</span></div>
+      </div>
+      <div class="strip__item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <div><b>مواعيد منتظمة</b><span>بدون انتظار طويل</span></div>
+      </div>
+      <div class="strip__item">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M2.5 12h19"/><path d="M7 12v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-5"/></svg>
+        <div><b>سونار بالعيادة</b><span>متابعة في نفس الزيارة</span></div>
+      </div>
+      <div class="strip__item">
+        <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/></svg>
+        <div><b>تواصل واتساب</b><span>للاستفسار السريع</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== عن الدكتور ===== -->
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about__text" data-reveal>
+        <span class="sec__kicker">عن الدكتور</span>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:18px">طبيب يسمعك قبل ما يكتب الروشتة</h2>
+        <p><strong>د. محمد سلامة</strong> أخصائي أمراض النساء والتوليد، بيستقبل حالات المتابعة والحمل والولادة وتنظيم الأسرة في عيادة خاصة بالقاهرة، بمواعيد محددة لكل حالة عشان كل مريضة تاخد وقتها في الكشف والمناقشة.</p>
+        <p>الزيارة عندنا بتبدأ بسماع تفاصيل الحالة، بعدها الكشف والسونار لو محتاج، وبعدها شرح واضح للخطوة الجاية: التحاليل المطلوبة، موعد الزيارة اللي بعدها، وأي تعليمات خاصة — كل ده مكتوب في ورقة تخرج معاك.</p>
+        <p>الموقع ده بيجمع كل اللي محتاجاه المريضة في مكان واحد: الخدمات، مواعيد العيادة، وحجز موعد من الموبايل في خطوتين.</p>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+          <span>السيرة الذاتية والمؤهلات والشهادات هتتضاف بالتفصيل بعد ما الطبيب يراجعها ويوافق على صياغتها. الموقع ده نموذج عرض.</span>
+        </div>
+      </div>
+      <aside class="facts" data-reveal>
+        <h3>باختصار</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> أخصائي أمراض النساء والتوليد</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> متابعة حمل من أول زيارة لحد الولادة</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> سونار ومتابعة في نفس الزيارة</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> استشارات تنظيم أسرة وصحة المرأة</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> حجز موعد أونلاين + تأكيد على واتساب</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== الخدمات ===== -->
+  <section class="sec sec--tight" id="services" style="background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <span class="sec__kicker">الخدمات</span>
+        <h2>خدمات العيادة</h2>
+        <p>أسماء الخدمات بس — التفاصيل والأسعار وطريقة كل إجراء بيتكلم فيها الدكتور في الزيارة.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 7 3.6C19 15.8 12 20 12 20Z"/></svg></span>
+          <h3>متابعة الحمل</h3>
+          <p>زيارات متابعة منتظمة من أول الحمل، مع خطة واضحة للتحاليل والفحوصات ومواعيد الزيارة الجاية.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M7 18v3m10-3v3M7 11h3l2-3 2 6 2-3h3"/></svg></span>
+          <h3>السونار والموجات فوق الصوتية</h3>
+          <p>فحص السونار داخل العيادة لمتابعة الحمل والحالات النسائية، والنتيجة بتتناقش في نفس الزيارة.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 7v6c0 4.2 3 6.9 7 7.5 4-.6 7-3.3 7-7.5V7l-7-3.5Z"/><path d="M12 8.5v4m-2-2h4"/></svg></span>
+          <h3>الولادة</h3>
+          <p>تجهيز خطة الولادة مع المريضة، والتنسيق قبل الميعاد، ومتابعة الحالة في المستشفى.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15 19c0-2 1-3.4 2.6-3.7 1.6-.3 3.2.8 3.4 2.7"/></svg></span>
+          <h3>تنظيم الأسرة</h3>
+          <p>استشارة لاختيار الوسيلة المناسبة لكل حالة، ومتابعة بعد التركيب أو التغيير.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" opacity=".25"/><path d="M12 6.5c2.5-2.4 5.5-2 6.5-.4-1.6 2.4-4.2 2.6-6.5.4Zm0 0C9.5 4.1 6.5 4.5 5.5 6.1c1.6 2.4 4.2 2.6 6.5.4Z"/></svg></span>
+          <h3>صحة المرأة</h3>
+          <p>كشف ومتابعة الحالات النسائية المتكررة، والفحص الدوري، واستشارة النتائج والتحاليل.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__ico"><svg viewBox="0 0 24 24"><path d="M6 20V9a6 6 0 0 1 12 0v11"/><path d="M4 20h16M9.5 20v-4h5v4"/></svg></span>
+          <h3>متابعة ما بعد الولادة</h3>
+          <p>زيارة متابعة للأم بعد الولادة، للاطمئنان على التعافي والرد على أسئلة الرضاعة والأدوية.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المواعيد ===== -->
+  <section class="sec" id="hours">
+    <div class="wrap">
+      <div class="sec__head" data-reveal>
+        <span class="sec__kicker">المواعيد</span>
+        <h2>مواعيد العيادة <span class="tag-demo">مثال</span></h2>
+        <p>الجدول ده مثال لشكل عرض المواعيد. المواعيد الحقيقية بتتحدد مع العيادة.</p>
+      </div>
+      <div class="hours">
+        <div class="hours__card" data-reveal>
+          <h3>جدول الأسبوع <span class="tag-demo">مثال</span></h3>
+          <p>المواعيد اللي تحت أمثلة للعرض، مش مواعيد حقيقية.</p>
+          <div class="hrow"><span>السبت</span><b>من الرابعة للعاشرة مساءً</b></div>
+          <div class="hrow"><span>الأحد</span><b>من الرابعة للعاشرة مساءً</b></div>
+          <div class="hrow"><span>الاثنين</span><b>من الرابعة للعاشرة مساءً</b></div>
+          <div class="hrow"><span>الثلاثاء</span><b>من الرابعة للعاشرة مساءً</b></div>
+          <div class="hrow"><span>الأربعاء</span><b>من الرابعة للعاشرة مساءً</b></div>
+          <div class="hrow hrow--off"><span>الخميس</span><b>مغلق</b></div>
+          <div class="hrow hrow--off"><span>الجمعة</span><b>مغلق</b></div>
+          <div class="note" style="margin-top:20px">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+            <span>الجدول مثال — بيتعدّل حسب مواعيد الدكتور الحقيقية.</span>
+          </div>
+        </div>
+        <div class="hours__side" data-reveal>
+          <div>
+            <h3>الزيارة بموعد أسهل</h3>
+            <p>احجز من الموقع واختار اليوم اللي يناسبك، وهيوصلك تأكيد بالميعاد. الحجز المسبق بيقلل الانتظار في العيادة وبيخلي وقت كافٍ للكشف والمناقشة.</p>
+            <div class="hlist">
+              <div><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> اختيار اليوم والفترة اللي تناسبك</div>
+              <div><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> تأكيد الميعاد قبل الزيارة</div>
+              <div><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> تعليمات واضحة قبل ما تيجي</div>
+            </div>
+          </div>
+          <div>
+            <a class="btn btn--ghost" href="#book">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 3v3M16 3v3M3 9.5h18"/></svg>
+              اختار ميعاد
+            </a>
+            <small>الحجز هنا مثال — مش بيتبعت لحد.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الحجز ===== -->
+  <section class="sec sec--tight" id="book">
+    <div class="wrap">
+      <div class="book" data-reveal>
+        <aside class="book__aside">
+          <h2>احجز موعد <span class="tag-demo">نموذج مثال</span></h2>
+          <p>ده شكل نموذج الحجز اللي المريضة هتشوفه على الموقع. كل الحقول أمثلة، ومفيش أي بيانات بتتبعت أو بتتخزن.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> تأكيد الميعاد على واتساب</li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> اختيار الخدمة من قائمة جاهزة</li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> ملاحظات خاصة قبل الزيارة</li>
+          </ul>
+          <div class="note" style="margin-top:24px">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+            <span>ده نموذج مثال — مفيش أي بيانات بتتبعت أو بتتخزن.</span>
+          </div>
+        </aside>
+        <form class="form" id="bookForm" novalidate>
+          <div class="fgrid">
+            <div class="field">
+              <label for="f-name">الاسم بالكامل</label>
+              <input id="f-name" name="name" type="text" placeholder="مثال: سارة أحمد" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">رقم الموبايل</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="f-service">الخدمة</label>
+              <select id="f-service" name="service" required>
+                <option value="">اختار الخدمة</option>
+                <option>متابعة حمل</option>
+                <option>السونار والموجات فوق الصوتية</option>
+                <option>الولادة</option>
+                <option>تنظيم الأسرة</option>
+                <option>صحة المرأة</option>
+                <option>متابعة ما بعد الولادة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-day">اليوم المفضل</label>
+              <select id="f-day" name="day" required>
+                <option value="">اختار اليوم</option>
+                <option>السبت</option><option>الأحد</option><option>الاثنين</option>
+                <option>الثلاثاء</option><option>الأربعاء</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-time">الفترة المناسبة</label>
+              <select id="f-time" name="time">
+                <option>مش فارقة</option>
+                <option>من ٤ لـ ٦ مساءً</option>
+                <option>من ٦ لـ ٨ مساءً</option>
+                <option>من ٨ لـ ١٠ مساءً</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-notes">ملاحظات (اختياري)</label>
+              <textarea id="f-notes" name="notes" placeholder="أي حاجة تحبي الدكتور يعرفها قبل الزيارة"></textarea>
+              <span class="hint">من فضلك متكتبيش تفاصيل طبية حساسة — النموذج ده مثال ومش بيتبعت.</span>
+            </div>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+              اطلب الميعاد
+            </button>
+            <span class="hint">بالضغط على الزر أنت موافق على إن ده نموذج عرض فقط.</span>
+          </div>
+          <div class="formmsg formmsg--ok" id="formOk" role="status"></div>
+          <div class="formmsg formmsg--err" id="formErr" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== العيادة / الموقع ===== -->
+  <section class="sec" id="location">
+    <div class="wrap loc">
+      <div class="loc__info" data-reveal>
+        <span class="sec__kicker">العيادة</span>
+        <h2>مكان العيادة والوصول <span class="tag-demo">مثال</span></h2>
+        <p>العنوان والرقم والمواعيد اللي هنا كلهم أمثلة للعرض. العنوان الحقيقي ورقم العيادة بيتحددوا مع الدكتور.</p>
+        <ul class="loc__list">
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10Z"/><circle cx="12" cy="10.5" r="2.5"/></svg> <span><b>العنوان (مثال):</b> ١٢ شارع العيادات، المعادي — القاهرة</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"/></svg> <span><b>تليفون (مثال):</b> <bdi dir="ltr">0100 000 0000</bdi></span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> <span><b>الزيارة (مثال):</b> بالحجز المسبق، من الرابعة للعاشرة مساءً</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 11h16"/></svg> <span><b>الدفع (مثال):</b> كاش أو محفظة إلكترونية</span></li>
+        </ul>
+        <div class="hero__cta">
+          <button class="btn btn--dark" type="button" data-demo="map">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10Z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
+            افتح الخريطة
+          </button>
+          <button class="btn btn--ghost" type="button" data-demo="whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/></svg>
+            اسأل على واتساب
+          </button>
+        </div>
+      </div>
+
+      <div class="map" data-reveal aria-label="خريطة توضيحية لموقع العيادة (شكلية)">
+        <svg viewBox="0 0 640 440" role="img" aria-label="خريطة توضيحية">
+          <rect width="640" height="440" fill="#EFEDE6"/>
+          <g fill="#E6E2D8">
+            <rect x="30" y="30" width="150" height="110" rx="6"/>
+            <rect x="30" y="180" width="150" height="90" rx="6"/>
+            <rect x="30" y="310" width="150" height="100" rx="6"/>
+            <rect x="230" y="30" width="130" height="90" rx="6"/>
+            <rect x="410" y="30" width="200" height="130" rx="6"/>
+            <rect x="230" y="270" width="130" height="140" rx="6"/>
+            <rect x="410" y="300" width="200" height="110" rx="6"/>
+          </g>
+          <g stroke="#DDD8CC" stroke-width="10" stroke-linecap="round">
+            <path d="M200 0v440"/><path d="M390 0v440"/><path d="M0 160h640"/><path d="M0 290h640"/>
+          </g>
+          <g stroke="#F7F5F0" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round">
+            <path d="M200 0v440"/><path d="M0 160h640"/>
+          </g>
+          <g fill="#D8E7E4" opacity=".8">
+            <rect x="410" y="180" width="200" height="95" rx="8"/>
+          </g>
+          <text x="470" y="235" font-family="Tajawal,sans-serif" font-size="15" fill="#8CA6A2" text-anchor="middle">حديقة</text>
+          <text x="255" y="75" font-family="Tajawal,sans-serif" font-size="14" fill="#A9A497">مبنى إداري</text>
+          <text x="452" y="95" font-family="Tajawal,sans-serif" font-size="14" fill="#A9A497">مول تجاري</text>
+          <text x="60" y="230" font-family="Tajawal,sans-serif" font-size="14" fill="#A9A497">سكني</text>
+        </svg>
+        <div class="map__pin">
+          <i aria-hidden="true"></i>
+          <b>العيادة (موقع شكلي)</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <div>
+          <h2>عندك سؤال قبل الحجز؟</h2>
+          <p>ابعت رسالة على واتساب العيادة، وهيتم الرد في مواعيد العمل.</p>
+        </div>
+        <div class="cta__btns">
+          <button class="btn btn--primary" type="button" data-demo="whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/></svg>
+            واتساب العيادة
+          </button>
+          <a class="btn btn--ghost" href="#book">احجز موعد</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <div class="foot__brand">
+        <span class="brand__mark" aria-hidden="true">م.س</span>
+        <div>
+          <b>د. محمد سلامة</b>
+          <span>أخصائي أمراض النساء والتوليد — القاهرة</span>
+        </div>
+      </div>
+      <p class="foot__meta">الموقع ده <strong>نموذج تصميم</strong> — مش موقع عيادة حقيقي ومش تابع لأي عيادة. كل الأرقام والعناوين والمواعيد والخدمات أمثلة، ومفيش أي حجز أو بيانات بتتبعت.</p>
+    </div>
+    <div class="foot__bottom">
+      <span>© ٢٠٢٦ — نموذج تصميم. غير مخصص للنشر أو الاستخدام الطبي.</span>
+      <span>تصميم وتطوير: <a href="https://alaa-portfolio-two.vercel.app" target="_blank" rel="noopener">علاء علي</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="wa-float" type="button" data-demo="whatsapp" aria-label="واتساب العيادة">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.72 2.63 4.18 3.69.58.25 1.04.4 1.4.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+  واتساب
+</button>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  var bar=document.querySelector('.demo-bar');
+  function setBar(){document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px')}
+  setBar();
+  window.addEventListener('resize',setBar);
+
+  function onScroll(){
+    if(window.scrollY>8){nav.classList.add('is-stuck')}else{nav.classList.remove('is-stuck')}
+  }
+  onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){menu.classList.remove('is-open');burger.setAttribute('aria-expanded','false')}
+  });
+
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target)}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('is-in')});
+  }
+
+  function toast(msg){
+    var t=document.createElement('div');
+    t.textContent=msg;
+    t.style.cssText='position:fixed;inset-inline:50%;bottom:22px;transform:translateX(50%);z-index:200;background:#0B1727;color:#FFF3DC;padding:14px 20px;border-radius:14px;font-family:var(--fb);font-size:.88rem;box-shadow:0 20px 40px -18px rgba(11,23,39,.8);max-width:min(92vw,420px);text-align:center;line-height:1.7';
+    document.body.appendChild(t);
+    setTimeout(function(){t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(function(){t.remove()},450)},2600);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var kind=b.getAttribute('data-demo');
+      toast(kind==='map'
+        ? 'الخريطة والعنوان أمثلة للعرض — مفيش موقع حقيقي متسجل.'
+        : 'رقم واتساب العيادة هيظهر هنا بعد ما الطبيب يفعّل الموقع — ده نموذج تصميم.');
+    });
+  });
+
+  var form=document.getElementById('bookForm');
+  var ok=document.getElementById('formOk');
+  var err=document.getElementById('formErr');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    ok.classList.remove('is-on');err.classList.remove('is-on');
+    var name=form.name.value.trim(),phone=form.phone.value.trim(),service=form.service.value,day=form.day.value;
+    if(name.length<3){err.textContent='اكتبي الاسم بالكامل من فضلك.';err.classList.add('is-on');return}
+    if(!/^0?1[0-9]{9}$/.test(phone.replace(/[\s-]/g,''))){err.textContent='رقم الموبايل مش مظبوط — اكتبيه بالشكل 01xxxxxxxxx.';err.classList.add('is-on');return}
+    if(!service||!day){err.textContent='اختاري الخدمة واليوم المفضل.';err.classList.add('is-on');return}
+    ok.textContent='ده نموذج مثال — الطلب مش بيتبعت لأي عيادة ومفيش بيانات بتتخزن. الشكل ده هو اللي المريضة هتشوفه لما الموقع يشتغل فعليًا.';
+    ok.classList.add('is-on');
+    form.reset();
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
